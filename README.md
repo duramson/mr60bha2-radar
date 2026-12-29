@@ -12,6 +12,11 @@ client in real time. Ships with [radar-dash](https://github.com/duramson/radar-d
 embedded into the firmware binary: flash the board, open `http://<IP>`, and the
 full dashboard loads instantly. No Raspberry Pi, no daemon, no second server.
 
+![radar-dash served by the firmware](docs/dashboard.png)
+
+*The embedded dashboard: tracked targets with trails, vital signs, and the
+detection zone controls.*
+
 ## Quick Start
 
 > **From unboxing to live radar data in your browser — 4 steps.**
