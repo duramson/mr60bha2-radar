@@ -75,7 +75,7 @@ http://<radar-dash-host>/?ws=ws://192.168.1.xx/ws
 - WebSocket schema is a superset of the radar-dash schema — drop-in compatible with external radar-dash instances
 - Pure ESP-IDF (no Arduino, no ESPHome), ~50 KB RAM footprint
 - WiFi credentials via `idf.py menuconfig` — no credentials in source
-- OTA firmware updates (dual flash slots, automatic rollback)
+- OTA firmware updates over WiFi (dual flash slots)
 
 ## Hardware
 
@@ -129,7 +129,12 @@ to set `custom_ota_ip` to your device's current IP, then:
 pio run -e ota -t upload
 ```
 
-The firmware boots the new image automatically and rolls back if it fails to start.
+The firmware boots the new image automatically.
+
+> [!WARNING]
+> The `/ota` endpoint is not authenticated: anyone who can reach the device on
+> the network can flash it. Only run this on a network you trust. Automatic
+> rollback is also not active yet, see [Known limitations](#known-limitations).
 
 ## WebSocket JSON Format
 
@@ -237,6 +242,18 @@ MR60BHA2 sensor
          ▼
     Browser (embedded radar-dash, or external radar-dash via ?ws=)
 ```
+
+## Known limitations
+
+This started as a quick bench firmware, and a few things are still on that level.
+They are tracked in the [issues](https://github.com/duramson/mr60bha2-radar/issues):
+
+- The sensor data struct and the WebSocket client list are shared between tasks
+  without locking, so a broadcast can mix two sensor frames.
+- `/ota` accepts firmware from anyone on the network.
+- The checked-in `sdkconfig.esp32-c6-devkitc-1` overrides `sdkconfig.defaults`:
+  OTA rollback is off, and `menuconfig` writes your WiFi credentials into that
+  tracked file. Do not commit it in a fork.
 
 ## Protocol Documentation
 

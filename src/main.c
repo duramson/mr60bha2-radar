@@ -2,7 +2,7 @@
  * @file main.c
  * @brief MR60BHA2 Radar Telemetry – ESP-IDF main application
  *
- * - Connects to WiFi (hardcoded credentials)
+ * - Connects to WiFi (credentials from menuconfig, see Kconfig.projbuild)
  * - Reads UART from MR60BHA2 sensor (GPIO16 TX, GPIO17 RX)
  * - Serves radar web UI with WebSocket streaming
  */
